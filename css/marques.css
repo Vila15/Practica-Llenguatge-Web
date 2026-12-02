@@ -5,6 +5,7 @@
     --muted: #786f64;
     --line: #e8e1d7;
     --accent: #99929270;
+    --accent2: #800b08;
     --crema: #ebd9be;
     --gris: #55514d;
     --shadow: 0 10px 28px rgb(36 33 30 / 8%);
@@ -15,7 +16,6 @@
     margin: 0;
     padding: 0;
 }
-
 body {
     background: var(--bg);
     color: var(--ink);
@@ -172,8 +172,9 @@ body {
 }
 
 .titol-portada-marques h1 {
-    color: #fff;
+    color: var(--crema);
     font-size: clamp(2rem, 5vw, 4rem);
+    font-family: Georgia, "Times New Roman", serif;
     text-shadow: 0 2px 12px rgb(0 0 0 / 45%);
 }
 
@@ -225,6 +226,12 @@ body {
     transition: transform 450ms cubic-bezier(.2, .7, .2, 1);
 }
 
+.thumb img.logo-marca {
+    object-fit: contain;
+    padding: 24px 12px;
+    background-color: var(--surface);
+}
+
 .card:hover .thumb img {
     transform: scale(1.045);
 }
@@ -234,10 +241,10 @@ body {
     top: 12px;
     left: 12px;
     padding: 6px 10px;
-    border: 1px solid rgba(255, 255, 255, 0.322);
+    border: 1px solid rgba(209, 22, 22, 0.477);
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.418);
-    color: var(--accent);
+    color: var(--accent2);
     font-size: 9px;
     font-weight: 700;
     letter-spacing: .12em;

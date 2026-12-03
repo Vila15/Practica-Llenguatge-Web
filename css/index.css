@@ -24,7 +24,7 @@ header.capcalera {
     height: var(--header-height);
     z-index: 10;
     overflow: hidden;
-    background-color: #8d1008;
+    background-color: #8d241d;
     color: var(--color-lletres);
 }
 

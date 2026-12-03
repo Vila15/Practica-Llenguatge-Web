@@ -28,6 +28,10 @@ img{
     display:block;
 }
 
+img:not([src=""]){
+    background:#e8e1d7;
+}
+
 a{
     text-decoration:none;
 }
@@ -54,13 +58,146 @@ nav a:hover{
     color:#d4af37;
 }
 
+/* ---------- NAVEGACIO PRINCIPAL ---------- */
+
+.barra-navegacio{
+    --color-lletres:#ebd9be;
+    position:relative;
+    top:auto;
+    z-index:1000;
+    display:flex;
+    align-items:center;
+    gap:24px;
+    min-height:76px;
+    padding:12px 28px;
+    font-family:Arial,sans-serif;
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:24px;
+    background-color:rgba(92, 92, 92, 0.753);
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+    box-shadow:0 8px 24px rgba(0,0,0,.16);
+    text-align:left;
+}
+
+.barra-navegacio .desplegable{
+    position:relative;
+    flex:1;
+    min-width:0;
+}
+
+.barra-navegacio .desplegable-menu{
+    flex:0 0 44px;
+    order:1;
+}
+
+.barra-navegacio .icona-menu{
+    position:relative;
+    display:block;
+    width:18px;
+    height:16px;
+    flex:0 0 18px;
+    border:2px solid var(--color-lletres);
+    border-radius:2px 2px 4px 4px;
+}
+
+.barra-navegacio .icona-menu::before{
+    position:absolute;
+    top:-7px;
+    left:3px;
+    width:8px;
+    height:7px;
+    border:2px solid var(--color-lletres);
+    border-bottom:0;
+    border-radius:6px 6px 0 0;
+    content:"";
+}
+
+.barra-navegacio .desplegable > .titol-desplegable{
+    display:flex;
+    width:100%;
+    min-height:44px;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    margin:0;
+    padding:10px 12px;
+    border-radius:7px;
+    background:transparent;
+    color:var(--color-lletres);
+    font:inherit;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+.barra-navegacio .desplegable-menu > .titol-desplegable{
+    padding:10px;
+}
+
+.barra-navegacio .desplegable > .titol-desplegable:hover,
+.barra-navegacio .desplegable > .titol-desplegable:focus-visible,
+.barra-navegacio .desplegable a:hover,
+.barra-navegacio .desplegable a:focus-visible{
+    background-color:rgba(255,255,255,.18);
+    color:var(--color-lletres);
+}
+
+.barra-navegacio .desplegable ul{
+    position:absolute;
+    z-index:1001;
+    top:100%;
+    left:0;
+    display:none;
+    min-width:210px;
+    padding:8px;
+    border:1px solid #bcbcbc;
+    border-radius:8px;
+    background-color:#333;
+    box-shadow:0 5px 12px rgba(0,0,0,.15);
+    list-style:none;
+    text-align:left;
+}
+
+.barra-navegacio .desplegable-menu ul{
+    right:0;
+    left:auto;
+}
+
+.barra-navegacio .desplegable:hover ul,
+.barra-navegacio .desplegable:focus-within ul{
+    display:block;
+}
+
+.barra-navegacio .desplegable a{
+    display:block;
+    margin:0;
+    padding:10px;
+    border-radius:5px;
+    color:var(--color-lletres);
+    text-decoration:none;
+}
+
+@media(max-width:700px){
+    .barra-navegacio{
+        flex-wrap:wrap;
+        gap:8px;
+        padding:10px;
+        border-radius:18px;
+    }
+
+    .barra-navegacio .desplegable,
+    .barra-navegacio .desplegable-menu{
+        flex:1 1 calc(50% - 8px);
+    }
+}
+
 /* ---------- HERO HISTORIA ---------- */
 
 .hero-historia{
     height:70vh;
     background:
     linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
-    url("img/historia.jpg");
+    url("../img/WhatsApp%20Image%202026-12-02%20at%2011.52.47.jpeg");
 
     background-size:cover;
     background-position:center;
@@ -75,22 +212,31 @@ nav a:hover{
     text-align:center;
 }
 
+
 /* ---------- HERO DISSENYADORS ---------- */
 
 .hero-disenyadors{
     height:70vh;
+    min-height:420px;
     background:
     linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
-    url("img/disenyadors.jpg");
+    url("../img/coco_chanal_disenyadora.webp");
 
     background-size:cover;
-    background-position:center;
+    background-position:center 25%;
     display:flex;
-    justify-content:center;
-    align-items:center;
+    flex-direction:column;
+    justify-content:flex-start;
+    align-items:stretch;
+}
+
+.hero-disenyadors .navegacio{
+    width:100%;
+    padding:24px clamp(16px,5vw,60px) 0;
 }
 
 .hero-disenyadors h1{
+    margin:auto 0;
     color:white;
     font-size:4rem;
     text-align:center;
@@ -179,6 +325,8 @@ nav a:hover{
 }
 
 .card{
+    display:flex;
+    flex-direction:column;
     background:white;
     border-radius:20px;
     overflow:hidden;
@@ -197,6 +345,32 @@ nav a:hover{
     width:100%;
     height:350px;
     object-fit:cover;
+    object-position:center 35%;
+    background:#eeeae3;
+}
+
+.card-coco img{
+    object-position:center 18%;
+}
+
+.card-dior img{
+    object-position:center 25%;
+}
+
+.card-armani img{
+    object-position:center 35%;
+}
+
+.card-versace img{
+    object-position:center 15%;
+}
+
+.card-lagerfeld img{
+    object-position:center 20%;
+}
+
+.card-mcqueen img{
+    object-position:center 32%;
 }
 
 .card-info{
@@ -217,6 +391,7 @@ nav a:hover{
 .card::after{
     content:'';
     display:block;
+    margin-top:auto;
     height:4px;
     background:#d4af37;
 
